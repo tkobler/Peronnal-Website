@@ -25,6 +25,8 @@ export const projects: Translations["projects"] = {
   publicationLabel: "Publication",
   learnMoreLabel: "En savoir plus →",
   sourceLabel: "Source",
+  documentaryLabel: "Documentaire",
+  inProgressLabel: "En cours",
   filterAll: "Tout",
   domains: {
     "Embedded Systems & Electronics": { name: "Systèmes Embarqués & Électronique", desc: "PCB sur Mesure, Firmware & Objets Connectés" },
@@ -321,6 +323,27 @@ export const projectsContent: Translations["projectsContent"] = {
       duration: "2020 – 2021",
       keyResults: ["Système serrure connectée fonctionnel, de l'application au verrou, livré dans un budget de prototypage auto-imposé d'environ 100 CHF (objectif de 50 CHF pour l'unité finale)"],
       scope: "Projet personnel (Travail de Maturité) · Gymnase de Morges · 2020–2021",
+    },
+  },
+  "dash-01-bipedal-robot": {
+    title: "DASH-01 – Robot bipède, Sim-to-Real",
+    tagline: "Redesign d'un robot bipède et passage de la simulation au robot réel",
+    descriptor: "Robotique & Contrôle Autonome · Académique",
+    detail: {
+      description: {
+        why: "DASH-01 marchait en simulation, mais aucune politique entraînée en simulation n'avait jamais fonctionné sur le robot réel, et ses pieds ponctuels l'empêchaient de tenir debout immobile.",
+        what: "Une jambe « X-shape » redessinée avec pieds plats, un jumeau numérique mesuré et une chaîne de déploiement à 100 Hz qui exécute les politiques entraînées sur le Raspberry Pi du robot.",
+        how: "Redesign des jambes dans Fusion 360, ajustement du jumeau MuJoCo au robot réel, puis calibration des moteurs et de l'IMU et réglage de la boucle de contrôle et des gains pour correspondre à ce qu'attend la politique.",
+      },
+      role: "Redesign mécanique & Sim-to-Real (Projet de semestre)",
+      duration: "Automne 2026",
+      keyResults: [
+        "Pour la première fois, DASH-01 tient debout seul sous contrôle moteur : pieds à plat, torse à l'horizontale, harnais détendu",
+        "Jumeau numérique validé sur le robot : masse à 1 % près, même chute à gains figés",
+        "Boucle de contrôle tenue à 100 Hz (trame CAN de 88 µs à 8 µs)",
+        "Identification et correction d'une erreur d'unités qui rendait les gains de la politique 1,85× trop raides aux jambes",
+      ],
+      scope: "Projet de semestre · REHAssist Lab, EPFL · Automne 2026",
     },
   },
 };

@@ -13,6 +13,8 @@ export interface Project {
   tagline: string;
   descriptor: string;
   featured: boolean;
+  // Set while the project is still running; shows a "Work in progress" badge.
+  status?: "in-progress";
   domain: ProjectDomain;
   course?: string;
   heroImage: string;
@@ -36,18 +38,48 @@ export interface Project {
     scope?: string;
     link?: string;
     sourceLink?: string;
+    documentaryLink?: string;
   };
 }
 
-// The 13 projects below are ordered as they appear on /projects. Each `id` is
+// The 14 projects below are ordered as they appear on /projects. Each `id` is
 // the anchor used by /projects#<id> deep links (see useHashScroll) and by the
 // optional `projectId` on course entries in courses.ts — renaming one breaks
 // both. See SETUP.md §2.1.
 
 const projects: Project[] = [
   {
-    id: "solar-boat-control-logic",
+    id: "dash-01-bipedal-robot",
     number: "01",
+    title: "DASH-01 – Bipedal Robot, Sim-to-Real",
+    tagline: "Redesigning a bipedal robot and bringing its simulation onto the real hardware",
+    descriptor: "Robotics & Autonomous Control · Academic",
+    domain: "Robotics & Autonomous Control",
+    featured: true,
+    status: "in-progress",
+    heroImage: "/images/projects/dash-01-bipedal-robot/hero.jpeg",
+    detail: {
+      description: {
+        why: "DASH-01 could walk in simulation, but no policy trained there had ever worked on the real robot, and its point feet kept it from standing still.",
+        what: "A redesigned \"X-shape\" leg with flat feet, a measured digital twin, and a 100 Hz deployment stack that runs trained policies on the robot's Raspberry Pi.",
+        how: "Redesigned the legs in Fusion 360, matched the MuJoCo twin to the real robot, then calibrated the motors and IMU and tuned the control loop and gains to match what the policy expects.",
+      },
+      role: "Mechanical Redesign & Sim-to-Real (Semester Project)",
+      duration: "Fall 2026",
+      technologies: ["Fusion 360", "MuJoCo", "Python", "Reinforcement learning (PPO)", "Raspberry Pi", "CAN bus", "CubeMars AK actuators (MIT mode)", "IMU", "3D printing", "Carbon & aluminium parts"],
+      keyResults: [
+        "DASH-01 stands on its own under motor control for the first time: feet flat, torso level, harness slack",
+        "Digital twin validated against the robot: mass within 1 %, same fall at frozen gains",
+        "Control loop held at a steady 100 Hz (CAN frame time 88 µs → 8 µs)",
+        "Found and fixed a gain-unit bug that sent the policy's gains 1.85× too stiff to the legs",
+      ],
+      scope: "Semester project · REHAssist Lab, EPFL · Fall 2026",
+      link: "https://github.com/Dash-organisation",
+    },
+  },
+  {
+    id: "solar-boat-control-logic",
+    number: "02",
     title: "Swiss Solar Boat - World Champion at MEBC 2026",
     tagline: "Safety-first Global Control Logic for a hydrogen-powered foiling boat",
     descriptor: "Robotics & Autonomous Control · Academic",
@@ -69,11 +101,12 @@ const projects: Project[] = [
       scope: "Semester project · Swiss Solar Boat · Spring 2026",
       link: "https://swisssolarboat.ch",
       sourceLink: "https://actu.epfl.ch/news/swiss-solar-boat-wins-the-monaco-energy-boat-chall/",
+      documentaryLink: "https://www.youtube.com/watch?v=debJldT_AhQ",
     },
   },
   {
     id: "cochlear-implant-insertion-mechanism",
-    number: "02",
+    number: "03",
     title: "Cochlear Implant Insertion Mechanism",
     tagline: "Force-sensing insertion mechanism for cochlear implant surgery",
     descriptor: "Biomedical & Precision Instrumentation · Professional",
@@ -100,7 +133,7 @@ const projects: Project[] = [
   },
   {
     id: "motion-focus",
-    number: "03",
+    number: "04",
     title: "Motion Focus",
     tagline: "Plug-and-play actuator for rapid prototyping",
     descriptor: "Embedded Systems & Electronics · Personal",
@@ -136,7 +169,7 @@ const projects: Project[] = [
   },
   {
     id: "mpc-rocket-landing-controller",
-    number: "04",
+    number: "05",
     title: "MPC Rocket Landing Controller",
     tagline: "Model Predictive Control that lands a thrust-vectored rocket vertically.",
     descriptor: "Robotics & Autonomous Control · Academic",
@@ -161,7 +194,7 @@ const projects: Project[] = [
   },
   {
     id: "cansat-epfl-spacecraft-team",
-    number: "05",
+    number: "06",
     title: "CanSat - EPFL Spacecraft Team",
     tagline: "A can-sized satellite recovered by a self-built Rogallo parachute, launched twice from a student rocket.",
     descriptor: "Embedded Systems & Electronics · Academic",
@@ -195,7 +228,7 @@ const projects: Project[] = [
   },
   {
     id: "twocan-pcb-assembly-epfl-spacecraft-team",
-    number: "06",
+    number: "07",
     title: "Twocan PCB Assembly - EPFL Spacecraft Team",
     tagline: "Three-day precision integration marathon to send a flight computer to space.",
     descriptor: "Embedded Systems & Electronics · Academic",
@@ -220,7 +253,7 @@ const projects: Project[] = [
   },
   {
     id: "la-raclonette",
-    number: "07",
+    number: "08",
     title: "La Raclonette",
     tagline: "Turning a campfire into a raclette station.",
     descriptor: "Mechanism Design & Fabrication · Personal",
@@ -243,7 +276,7 @@ const projects: Project[] = [
   },
   {
     id: "thymio-autonomous-navigation",
-    number: "08",
+    number: "09",
     title: "Autonomous Navigation for a Thymio Robot",
     tagline: "A camera-guided planner, Kalman filter, and reactive obstacle avoidance for a Thymio robot.",
     descriptor: "Robotics & Autonomous Control · Academic",
@@ -265,7 +298,7 @@ const projects: Project[] = [
   },
   {
     id: "dynabal-nanoforce-sensor",
-    number: "09",
+    number: "10",
     title: "DYNABAL - Balanced Dynamometer",
     tagline: "A flexure-guided force sensor built to resolve sub-10-nanonewton forces.",
     descriptor: "Biomedical & Precision Instrumentation · Academic",
@@ -298,7 +331,7 @@ const projects: Project[] = [
   },
   {
     id: "l-epluche-carotte",
-    number: "10",
+    number: "11",
     title: "L'Épluche-Carotte",
     tagline: "A hand-cranked mechanism that peels a carrot's full length in one motion.",
     descriptor: "Mechanism Design & Fabrication · Academic",
@@ -333,7 +366,7 @@ const projects: Project[] = [
   },
   {
     id: "le-duplo",
-    number: "11",
+    number: "12",
     title: "Le Duplo",
     tagline: "A pocket paragliding variometer, packaged inside a 3D-printed Duplo brick.",
     descriptor: "Embedded Systems & Electronics · Personal",
@@ -359,7 +392,7 @@ const projects: Project[] = [
   },
   {
     id: "timit-connected-door-lock",
-    number: "12",
+    number: "13",
     title: "TimiT - Connected Door Lock",
     tagline: "A WiFi-controlled door lock, built from scratch as a Swiss high-school engineering thesis.",
     descriptor: "Embedded Systems & Electronics · Academic",
@@ -392,7 +425,7 @@ const projects: Project[] = [
   },
   {
     id: "first-lego-league",
-    number: "13",
+    number: "14",
     title: "FIRST LEGO League",
     tagline: "LEGO Mindstorms student competition",
     descriptor: "Robotics & Autonomous Control · Academic",

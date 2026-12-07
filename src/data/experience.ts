@@ -53,6 +53,23 @@ export const experiences: ExperienceNode[] = [
     ],
   },
   {
+    id: "epfl-rehassist-lab",
+    company: "EPFL – REHAssist Lab",
+    location: "Lausanne, Switzerland",
+    category: "engineering",
+    logo: "/images/logos/epfl.webp",
+    roles: [
+      {
+        title: "Student Project, Bipedal Robotics",
+        period: "Sept. 2026 – Present",
+        type: "Academic",
+        description: [
+          "Redesigned the legs of DASH-01, a 14 kg bipedal robot, then worked on its sim-to-real gap: calibration, MuJoCo twin matching, and deployment on the real robot.",
+        ],
+      },
+    ],
+  },
+  {
     id: "artorg",
     company: "ARTORG Center for Biomedical Engineering Research",
     location: "Bern, Switzerland",
