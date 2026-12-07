@@ -66,7 +66,7 @@ const projects: Project[] = [
       },
       role: "Mechanical Redesign & Sim-to-Real (Semester Project)",
       duration: "Fall 2026",
-      technologies: ["Fusion 360", "MuJoCo", "Python", "Reinforcement learning (PPO)", "Raspberry Pi", "CAN bus", "CubeMars AK actuators (MIT mode)", "IMU", "3D printing", "Carbon & aluminium parts"],
+      technologies: ["Fusion 360", "MuJoCo", "Python", "Reinforcement learning (PPO)", "CubeMars AK actuators (MIT mode)", "3D printing"],
       keyResults: [
         "DASH-01 stands on its own under motor control for the first time: feet flat, torso level, harness slack",
         "Digital twin validated against the robot: mass within 1 %, same fall at frozen gains",
