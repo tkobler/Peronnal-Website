@@ -25,6 +25,8 @@ export const projects: Translations["projects"] = {
   publicationLabel: "Publication",
   learnMoreLabel: "Learn more →",
   sourceLabel: "Source",
+  documentaryLabel: "Documentary",
+  inProgressLabel: "Work in progress",
   filterAll: "All",
   domains: {
     "Embedded Systems & Electronics": { name: "Embedded Systems & Electronics", desc: "Custom PCBs, Firmware & Connected Hardware" },
@@ -321,6 +323,27 @@ export const projectsContent: Translations["projectsContent"] = {
       duration: "2020 – 2021",
       keyResults: ["Delivered a working WiFi-to-latch lock system within a self-imposed ~100 CHF prototyping budget (50 CHF target for the finished unit)"],
       scope: "Personal project (Travail de Maturité) · Gymnase de Morges · 2020–2021",
+    },
+  },
+  "dash-01-bipedal-robot": {
+    title: "DASH-01 – Bipedal Robot, Sim-to-Real",
+    tagline: "Redesigning a bipedal robot and bringing its simulation onto the real hardware",
+    descriptor: "Robotics & Autonomous Control · Academic",
+    detail: {
+      description: {
+        why: "DASH-01 could walk in simulation, but no policy trained there had ever worked on the real robot, and its point feet kept it from standing still.",
+        what: "A redesigned \"X-shape\" leg with flat feet, a measured digital twin, and a 100 Hz deployment stack that runs trained policies on the robot's Raspberry Pi.",
+        how: "Redesigned the legs in Fusion 360, matched the MuJoCo twin to the real robot, then calibrated the motors and IMU and tuned the control loop and gains to match what the policy expects.",
+      },
+      role: "Mechanical Redesign & Sim-to-Real (Semester Project)",
+      duration: "Fall 2026",
+      keyResults: [
+        "DASH-01 stands on its own under motor control for the first time: feet flat, torso level, harness slack",
+        "Digital twin validated against the robot: mass within 1 %, same fall at frozen gains",
+        "Control loop held at a steady 100 Hz (CAN frame time 88 µs → 8 µs)",
+        "Found and fixed a gain-unit bug that sent the policy's gains 1.85× too stiff to the legs",
+      ],
+      scope: "Semester project · REHAssist Lab, EPFL · Fall 2026",
     },
   },
 };

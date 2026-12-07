@@ -34,6 +34,19 @@ export const experienceData: Translations["experienceData"] = {
       },
     ],
   },
+  "epfl-rehassist-lab": {
+    company: "EPFL – REHAssist Lab",
+    location: "Lausanne, Suisse",
+    roles: [
+      {
+        title: "Projet étudiant, Robotique bipède",
+        period: "Sept. 2026 – Aujourd'hui",
+        description: [
+          "Redesign des jambes de DASH-01, un robot bipède de 14 kg, puis travail sur son écart sim-to-real : calibration, ajustement du jumeau MuJoCo et déploiement sur le robot réel.",
+        ],
+      },
+    ],
+  },
   artorg: {
     company: "ARTORG Center for Biomedical Engineering Research",
     location: "Berne, Suisse",

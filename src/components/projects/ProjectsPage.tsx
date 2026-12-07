@@ -96,7 +96,14 @@ export default function ProjectsPage() {
 
                 {/* LEFT COLUMN: Main Info & New Description Structure */}
                 <div className="flex flex-col">
-                  <span className="card-number block font-mono text-xl opacity-50">{project.number}</span>
+                  <div className="flex items-center gap-3">
+                    <span className="card-number block font-mono text-xl opacity-50">{project.number}</span>
+                    {project.status === "in-progress" && (
+                      <span className="rounded-full border border-current/30 px-3 py-0.5 font-mono text-[11px] uppercase tracking-widest opacity-70">
+                        {t.projects.inProgressLabel}
+                      </span>
+                    )}
+                  </div>
                   <h2 className="card-title mt-2 text-[clamp(2.5rem,5vw,4.5rem)] font-bold leading-[1.1]">{tc?.title ?? project.title}</h2>
                   <p className="card-tagline mt-3 text-lg opacity-80">{tc?.tagline ?? project.tagline}</p>
                   <p className="card-descriptor mt-1 text-xs uppercase tracking-widest opacity-40">{tc?.descriptor ?? project.descriptor}</p>
@@ -155,7 +162,7 @@ export default function ProjectsPage() {
                     ))}
                   </div>
 
-                  {(project.detail.link || project.detail.sourceLink || documents?.length) && (
+                  {(project.detail.link || project.detail.sourceLink || project.detail.documentaryLink || documents?.length) && (
                     <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
                       {project.detail.link && (
                         <a
@@ -165,6 +172,16 @@ export default function ProjectsPage() {
                           className="w-fit text-sm font-medium underline underline-offset-4 opacity-80 transition-opacity duration-200 hover:opacity-100"
                         >
                           {t.projects.learnMoreLabel}
+                        </a>
+                      )}
+                      {project.detail.documentaryLink && (
+                        <a
+                          href={project.detail.documentaryLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="w-fit text-sm font-medium underline underline-offset-4 opacity-80 transition-opacity duration-200 hover:opacity-100"
+                        >
+                          {t.projects.documentaryLabel}
                         </a>
                       )}
                       {documents?.map((doc) => (

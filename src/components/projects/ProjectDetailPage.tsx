@@ -114,6 +114,7 @@ export default function ProjectDetailPage({ project, theme: themeProp = "dark" }
   const documents = tc?.detail.documents ?? project.detail.documents;
   const link = project.detail.link;
   const sourceLink = project.detail.sourceLink;
+  const documentaryLink = project.detail.documentaryLink;
 
   const sectionImage = (section: string) => images?.find(img => img.section === section);
 
@@ -180,7 +181,14 @@ export default function ProjectDetailPage({ project, theme: themeProp = "dark" }
 
                 {/* Header */}
                 <div>
-                  <span className="card-number block">{project.number}</span>
+                  <div className="flex items-center gap-3">
+                    <span className="card-number block">{project.number}</span>
+                    {project.status === "in-progress" && (
+                      <span className="rounded-full border border-current/30 px-3 py-0.5 font-mono text-[11px] uppercase tracking-widest opacity-70">
+                        {t.projects.inProgressLabel}
+                      </span>
+                    )}
+                  </div>
                   <h1 className="card-title mt-2 leading-tight">{tc?.title ?? project.title}</h1>
                   <p className="card-tagline opacity-85" style={{ marginTop: "clamp(0.5rem, 1vh, 1rem)", fontSize: "var(--text-lg)" }}>
                     {tc?.tagline ?? project.tagline}
@@ -346,7 +354,7 @@ export default function ProjectDetailPage({ project, theme: themeProp = "dark" }
                       ))}
                     </div>
                   </div>
-                  {(link || sourceLink || documents?.length) && (
+                  {(link || sourceLink || documentaryLink || documents?.length) && (
                     <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
                       {link && (
                         <a
@@ -361,6 +369,21 @@ export default function ProjectDetailPage({ project, theme: themeProp = "dark" }
                           style={{ fontSize: "var(--text-base)" }}
                         >
                           {t.projects.learnMoreLabel}
+                        </a>
+                      )}
+                      {documentaryLink && (
+                        <a
+                          href={documentaryLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={`inline-flex items-center gap-1.5 font-medium underline underline-offset-4 transition-colors duration-200 ${
+                            isDark
+                              ? "text-white/80 decoration-white/30 hover:text-white hover:decoration-white"
+                              : "text-black/70 decoration-black/25 hover:text-black hover:decoration-black"
+                          }`}
+                          style={{ fontSize: "var(--text-base)" }}
+                        >
+                          {t.projects.documentaryLabel}
                         </a>
                       )}
                       {documents?.map((doc) => (

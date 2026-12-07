@@ -99,6 +99,8 @@ export interface Translations {
     publicationLabel: string;
     learnMoreLabel: string;
     sourceLabel: string;
+    documentaryLabel: string;
+    inProgressLabel: string;
     filterAll: string;
     domains: Record<string, { name: string; desc: string }>;
   };
